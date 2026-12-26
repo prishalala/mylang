@@ -1,5 +1,11 @@
-// Sketch how you WANT your language to look.
-// These become your first test programs later.
+# hello.ml - variables, printing, strings
 
 let name = "world";
 print("hello " + name);
+
+let age = 19;
+age = age + 1;
+print(age);
+
+let ready = true;
+let nothing = none;

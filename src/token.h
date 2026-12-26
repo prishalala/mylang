@@ -2,29 +2,39 @@
 
 #include <string>
 
-// Every kind of token your language understands.
-// TODO: add the rest as you design your syntax (see examples/).
+// Every kind of token the language understands.
+// Syntax: Python-style readability, `let` / `fn`, curly braces, semicolons.
+// See examples/tour.ml for every feature in use.
 enum class TokenType {
     // Single-character tokens
-    LEFT_PAREN, RIGHT_PAREN, LEFT_BRACE, RIGHT_BRACE,
-    COMMA, DOT, MINUS, PLUS, SEMICOLON, SLASH, STAR,
+    LEFT_PAREN, RIGHT_PAREN,   // ( )
+    LEFT_BRACE, RIGHT_BRACE,   // { }
+    COMMA, DOT, SEMICOLON,     // , . ;
+    PLUS, MINUS, STAR, SLASH,  // + - * /
+    PERCENT,                   // %
 
     // One- or two-character tokens
-    BANG, BANG_EQUAL,
-    EQUAL, EQUAL_EQUAL,
-    GREATER, GREATER_EQUAL,
-    LESS, LESS_EQUAL,
+    BANG_EQUAL,                // !=   (a lone ! is an error: use `not`)
+    EQUAL, EQUAL_EQUAL,        // =  ==
+    GREATER, GREATER_EQUAL,    // >  >=
+    LESS, LESS_EQUAL,          // <  <=
+    DOT_DOT,                   // ..   (ranges: 0..5)
 
     // Literals
     IDENTIFIER, STRING, NUMBER,
 
     // Keywords
-    // TODO: match these to your language (let/var, fn/func, ...)
-    LET, FN, RETURN, IF, ELSE, WHILE, FOR,
-    TRUE, FALSE, NIL, AND, OR, PRINT,
+    LET, FN, RETURN,
+    IF, ELSE, WHILE, FOR, IN,
+    AND, OR, NOT,
+    TRUE, FALSE, NONE,
 
     END_OF_FILE
 };
+
+// Notes for the scanner:
+// - Comments start with # and run to the end of the line.
+// - `print` is NOT a keyword: it's a built-in function, so it scans as an IDENTIFIER.
 
 struct Token {
     TokenType type;
