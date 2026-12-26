@@ -32,9 +32,15 @@ void Scanner::scanToken() {
         case '(': addToken(TokenType::LEFT_PAREN); break;
         case ')': addToken(TokenType::RIGHT_PAREN); break;
 
-        // TODO: the rest of the single-character tokens
-        // TODO: two-character tokens like != == <= >=
-        // TODO: comments (//), strings, numbers, identifiers + keywords
+        case '{': addToken(TokenType::LEFT_BRACE); break;
+        case '}': addToken(TokenType::RIGHT_BRACE); break;
+        case ',': addToken(TokenType::COMMA); break;
+        case ';': addToken(TokenType::SEMICOLON); break;
+        case '+': addToken(TokenType::PLUS); break;
+        case '-': addToken(TokenType::MINUS); break;
+        case '*': addToken(TokenType::STAR); break;
+        case '/': addToken(TokenType::SLASH); break;
+        case '%': addToken(TokenType::PERCENT); break;
 
         case ' ':
         case '\r':
@@ -56,7 +62,15 @@ std::string tokenTypeToString(TokenType type) {
         case TokenType::LEFT_PAREN: return "LEFT_PAREN";
         case TokenType::RIGHT_PAREN: return "RIGHT_PAREN";
         case TokenType::END_OF_FILE: return "EOF";
-        // TODO: add the rest
+        case TokenType::LEFT_BRACE: return "LEFT_BRACE";
+        case TokenType::RIGHT_BRACE: return "RIGHT_BRACE";
+        case TokenType::COMMA: return "COMMA";
+        case TokenType::SEMICOLON: return "SEMICOLON";
+        case TokenType::PLUS: return "PLUS";
+        case TokenType::MINUS: return "MINUS";
+        case TokenType::STAR: return "STAR";
+        case TokenType::SLASH: return "SLASH";
+        case TokenType::PERCENT: return "PERCENT";
         default: return "UNKNOWN";
     }
 }
