@@ -26,12 +26,18 @@ void Scanner::addToken(TokenType type) {
     tokens_.push_back(Token{type, source_.substr(start_, current_ - start_), line_});
 }
 
+bool Scanner::match(char expected) {
+    if (isAtEnd()) return false;
+    if (source_[current_] != expected) return false;
+    current_++;
+    return true;
+}
+
 void Scanner::scanToken() {
     char c = advance();
     switch (c) {
         case '(': addToken(TokenType::LEFT_PAREN); break;
         case ')': addToken(TokenType::RIGHT_PAREN); break;
-
         case '{': addToken(TokenType::LEFT_BRACE); break;
         case '}': addToken(TokenType::RIGHT_BRACE); break;
         case ',': addToken(TokenType::COMMA); break;
@@ -41,6 +47,18 @@ void Scanner::scanToken() {
         case '*': addToken(TokenType::STAR); break;
         case '/': addToken(TokenType::SLASH); break;
         case '%': addToken(TokenType::PERCENT); break;
+
+        case '=': addToken(match('=') ? TokenType::EQUAL_EQUAL : TokenType::EQUAL); break;
+        case '<': addToken(match('=') ? TokenType::LESS_EQUAL : TokenType::LESS); break;
+        case '>': addToken(match('=') ? TokenType::GREATER_EQUAL : TokenType::GREATER); break;
+        case '.': addToken(match('.') ? TokenType::DOT_DOT : TokenType::DOT); break;
+        case '!':
+            if (match('=')) {
+                addToken(TokenType::BANG_EQUAL);
+            } else {
+                std::cerr << "[line " << line_ << "] Error: Use 'not' instead of '!'\n";
+            }
+            break;
 
         case ' ':
         case '\r':
@@ -71,6 +89,15 @@ std::string tokenTypeToString(TokenType type) {
         case TokenType::STAR: return "STAR";
         case TokenType::SLASH: return "SLASH";
         case TokenType::PERCENT: return "PERCENT";
+        case TokenType::EQUAL: return "EQUAL";
+        case TokenType::EQUAL_EQUAL: return "EQUAL_EQUAL";
+        case TokenType::LESS: return "LESS";
+        case TokenType::LESS_EQUAL: return "LESS_EQUAL";
+        case TokenType::GREATER: return "GREATER";
+        case TokenType::GREATER_EQUAL: return "GREATER_EQUAL";
+        case TokenType::DOT: return "DOT";
+        case TokenType::DOT_DOT: return "DOT_DOT";
+        case TokenType::BANG_EQUAL: return "BANG_EQUAL";
         default: return "UNKNOWN";
     }
 }

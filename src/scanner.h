@@ -23,6 +23,7 @@ private:
     void scanToken();
     char advance();
     void addToken(TokenType type);
+    bool match(char expected);
 
     // TODO: you'll probably want match(), peek(), string(), number(),
     // identifier() helpers here as you go.
