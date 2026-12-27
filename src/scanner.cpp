@@ -39,6 +39,22 @@ char Scanner::peek() const {
     return source_[current_];
 }
 
+// Called after an opening " has been consumed.
+void Scanner::scanString() {
+    while (peek() != '"' && !isAtEnd()) {
+        if (peek() == '\n') line_++;  // strings can span lines
+        advance();
+    }
+
+    if (isAtEnd()) {
+        std::cerr << "[line " << line_ << "] Error: Unterminated string.\n";
+        return;
+    }
+
+    advance();  // consume the closing "
+    addToken(TokenType::STRING);
+}
+
 void Scanner::scanToken() {
     char c = advance();
     switch (c) {
@@ -69,6 +85,8 @@ void Scanner::scanToken() {
             // Comment: skip until the end of the line
             while (peek() != '\n' && !isAtEnd()) advance();
             break;
+
+            case '"': scanString(); break;
 
         case ' ':
         case '\r':
@@ -108,6 +126,7 @@ std::string tokenTypeToString(TokenType type) {
         case TokenType::DOT: return "DOT";
         case TokenType::DOT_DOT: return "DOT_DOT";
         case TokenType::BANG_EQUAL: return "BANG_EQUAL";
+        case TokenType::STRING: return "STRING";
         default: return "UNKNOWN";
     }
 }

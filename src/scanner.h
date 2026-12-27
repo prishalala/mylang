@@ -25,4 +25,5 @@ private:
     void addToken(TokenType type);
     bool match(char expected);
     char peek() const;
+    void scanString();
 };
